@@ -2,6 +2,10 @@
 
 A customer management system landing page built with Vue 3 and Quasar. The home page presents the product with a hero section, feature cards, testimonials and a call to action.
 
+**Live demo:** [https://kdjayakody.github.io/customer-management-vue/](https://kdjayakody.github.io/customer-management-vue/)
+
+This repository is a **front-end landing page**. It does not include customer records, a database, authentication, or a backend API.
+
 ## What's included
 
 - Landing page (`src/pages/IndexPage.vue`) with:
@@ -14,9 +18,8 @@ A customer management system landing page built with Vue 3 and Quasar. The home 
 - 404 page for unknown routes
 - Axios and Vue I18n boot files, and a Pinia example store
 - ESLint and Prettier configuration
+- GitHub Pages deployment workflow (`.github/workflows/deploy-pages.yml`)
 - Licensed under GPL-3.0
-
-The current code is a front-end landing page; it does not include customer records, a database or authentication.
 
 ## Tech stack
 
@@ -32,9 +35,9 @@ The current code is a front-end landing page; it does not include customer recor
 ### Install the dependencies
 
 ```bash
-yarn
-# or
 npm install
+# or
+yarn
 ```
 
 ### Start the app in development mode (hot-code reloading, error reporting, etc.)
@@ -45,20 +48,22 @@ npm run dev
 quasar dev
 ```
 
+The dev server runs at [http://localhost:9000](http://localhost:9000) by default.
+
 ### Lint the files
 
 ```bash
-yarn lint
-# or
 npm run lint
+# or
+yarn lint
 ```
 
 ### Format the files
 
 ```bash
-yarn format
-# or
 npm run format
+# or
+yarn format
 ```
 
 ### Build the app for production
@@ -69,9 +74,28 @@ npm run build
 quasar build
 ```
 
+The production build is written to `dist/spa`. Production assets are served from `/customer-management-vue/` so the GitHub Pages project site loads correctly. Vue Router uses hash mode, which GitHub Pages can host without extra rewrite rules.
+
+To preview the production build locally under the same path GitHub Pages uses:
+
+```bash
+npm run build
+mkdir -p /tmp/pages-preview
+ln -sfn "$(pwd)/dist/spa" /tmp/pages-preview/customer-management-vue
+npx --yes serve /tmp/pages-preview
+```
+
+Then open the printed local URL with `/customer-management-vue/` appended.
+
 ### Customize the configuration
 
 See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-js).
+
+## GitHub Pages
+
+Pushes to `main` run `.github/workflows/deploy-pages.yml`, which builds the SPA and deploys `dist/spa` with GitHub Actions Pages (`configure-pages`, `upload-pages-artifact`, and `deploy-pages`).
+
+If the site is not live yet, enable Pages in the repository settings: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## License
 
