@@ -117,7 +117,7 @@
     </section>
 
     <!-- Features Section -->
-    <section class="q-py-xl relative-position">
+    <section id="features" class="q-py-xl relative-position">
       <div class="content-width q-px-md">
         <div class="text-center q-mb-xl">
           <h2 class="text-h3 text-weight-bold q-mb-md">Powerful Features</h2>
@@ -146,7 +146,7 @@
     </section>
 
     <!-- Testimonials -->
-    <section class="q-py-xl bg-dark-page">
+    <section id="about" class="q-py-xl bg-dark-page">
       <div class="content-width q-px-md">
         <div class="row items-center q-col-gutter-xl">
           <div class="col-12 col-md-5">
@@ -185,7 +185,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="q-py-xl text-center relative-position overflow-hidden">
+    <section id="pricing" class="q-py-xl text-center relative-position overflow-hidden">
       <div class="absolute-center opacity-10">
         <div class="blob bg-secondary" style="width: 500px; height: 500px"></div>
       </div>

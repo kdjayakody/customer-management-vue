@@ -45,7 +45,8 @@ export default defineConfig((ctx) => {
 
       // rebuildCache: true, // rebuilds Vite/linter/etc cache on startup
 
-      // publicPath: '/',
+      // GitHub Pages project site: https://kdjayakody.github.io/customer-management-vue/
+      publicPath: ctx.prod ? '/customer-management-vue/' : '/',
       // analyze: true,
       // env: {},
       // rawDefine: {}
